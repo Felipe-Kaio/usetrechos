@@ -1,30 +1,48 @@
-.checkout-page{
-
-    min-height: 70vh;
-
+.checkout-page {
+    min-height: calc(100vh - 72px);
+    background-color: var(--bg-stone);
     display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
     align-items: center;
-
-    text-align: center;
-
-    color: white;
+    justify-content: center;
+    padding: 60px 24px;
 }
 
-.checkout-page h1{
+.checkout-card {
+    max-width: 620px;
+    width: 100%;
+    background-color: var(--bg-stone-card);
+    border: 1px solid var(--border-ink);
+    padding: 56px 48px;
+    text-align: center;
+}
 
-    font-size: 52px;
-
+.checkout-card h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-ink);
     margin-bottom: 20px;
 }
 
-.checkout-page p{
+.checkout-summary {
+    font-size: 16px;
+    color: var(--text-ink);
+    margin-bottom: 12px;
+}
 
+.checkout-note {
+    font-family: var(--font-serif);
+    font-style: italic;
     font-size: 20px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+}
 
-    color: #bdbdbd;
+.checkout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }

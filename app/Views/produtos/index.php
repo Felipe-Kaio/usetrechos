@@ -3,33 +3,46 @@
 <?= $this->section('content') ?>
 
 <section class="pagina-produtos">
-    <h1>Nossos Produtos</h1>
+    <div class="produtos-header">
+        <span class="section-eyebrow">CATÁLOGO COMPLETO • 2026</span>
+        <h1>NOSSAS PEÇAS</h1>
+        <p class="produtos-serif-sub">
+            Curadoria de streetwear rústico e elegante. Modelagens estruturadas para quem veste identidade.
+        </p>
+    </div>
 
-    <div class="container">
-        <div class="row g-4">
-            <?php if (! empty($produtos)): ?>
-                <?php foreach ($produtos as $produto): ?>
-                    <div class="col-md-4">
-                        <div class="card-produto">
-                            <a href="<?= site_url('produto/' . (int) $produto['id']) ?>">
-                                <img src="<?= base_url('assets/img/' . $produto['imagem']) ?>" alt="<?= esc($produto['nome']) ?>">
+    <div class="produtos-grid">
+        <?php if (! empty($produtos)): ?>
+            <?php foreach ($produtos as $produto): ?>
+                <article class="editorial-card">
+                    <a href="<?= site_url('produto/' . (int) $produto['id']) ?>" class="editorial-card-media">
+                        <img src="<?= base_url('assets/img/' . $produto['imagem']) ?>" alt="<?= esc($produto['nome']) ?>">
+                        <span class="card-badge">USETRECHOS</span>
+                    </a>
+                    <div class="editorial-card-body">
+                        <div class="card-meta-row">
+                            <h3><?= esc($produto['nome']) ?></h3>
+                            <span class="card-price">
+                                R$ <?= number_format((float) $produto['preco'], 2, ',', '.') ?>
+                            </span>
+                        </div>
+
+                        <div class="produto-card-actions">
+                            <a href="<?= site_url('produto/' . (int) $produto['id']) ?>" class="btn-editorial-outline w-100">
+                                Ver Detalhes
                             </a>
-                            <div class="info-produto">
-                                <h3><?= esc($produto['nome']) ?></h3>
-                                <p class="preco">
-                                    R$ <?= number_format((float) $produto['preco'], 2, ',', '.') ?>
-                                </p>
-                                <a href="<?= site_url('carrinho/adicionar/' . (int) $produto['id']) ?>">
-                                    <button type="button">Adicionar ao Carrinho</button>
-                                </a>
-                            </div>
+                            <a href="<?= site_url('carrinho/adicionar/' . (int) $produto['id']) ?>" class="btn-editorial-dark w-100">
+                                Adicionar ao Carrinho
+                            </a>
                         </div>
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
+                </article>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <div class="produtos-vazio">
                 <p>Nenhum produto cadastrado no momento.</p>
-            <?php endif; ?>
-        </div>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 
