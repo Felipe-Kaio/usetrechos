@@ -16,8 +16,9 @@ final class StoreTest extends CIUnitTestCase
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
-    protected $migrate = true;
-    protected $seed    = ProdutosSeeder::class;
+    protected $migrate   = true;
+    protected $namespace = 'App';
+    protected $seed      = ProdutosSeeder::class;
 
     public function testHomePageLoadsProducts(): void
     {
